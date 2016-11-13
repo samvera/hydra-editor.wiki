@@ -1,12 +1,13 @@
 In your initialization set HydraEditor.models
 
-# config/initializers/hydra_editor.rb
+config/initializers/hydra_editor.rb
 HydraEditor.models = ["RecordedAudio", "PdfModel"]
 
 You can customize the names of your fields/models by adding to your translation file:
 
-# config/locales/en.yml
-en:
+config/locales/en.yml
+
+```en:
   hydra_editor:
     form:
       model_label:
@@ -18,16 +19,18 @@ en:
       image:
         dateCreated: "Date Created"
         sub_location: "Holding Sub-location"
+```
 
 Create a form object for each of your models.
 
-# app/forms/recorded_audio_form.rb
+app/forms/recorded_audio_form.rb
+```
 class RecordedAudioForm
   include HydraEditor::Form
   self.model_class = RecordedAudio
   self.terms = [] # Terms to be edited
   self.required_fields = [] # Required fields
-end
+end ```
 
 Add the javascript by adding this line to your app/assets/javascript/application.js:
 
@@ -45,7 +48,7 @@ By default hydra-editor provides a RecordsController with :new, :create, :edit, 
 class RecordsController < ApplicationController
   include RecordsControllerBehavior
 
-  # You custom code
+  ``` Your custom code ```
 end
 
 If you are not mounting the engine or using its default routes, you can include RecordsControllerBehavior in your own controller and add the appropriate routes to your app's config/routes.rb.
