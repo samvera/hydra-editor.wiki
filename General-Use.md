@@ -30,7 +30,8 @@ class RecordedAudioForm
   self.model_class = RecordedAudio
   self.terms = [] # Terms to be edited
   self.required_fields = [] # Required fields
-end ```
+end 
+```
 
 Add the javascript by adding this line to your app/assets/javascript/application.js:
 
